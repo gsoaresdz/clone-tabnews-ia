@@ -51,6 +51,10 @@ async function stop(child) {
 }
 
 export default async function setup({ provide }) {
+  // O `next start` não lê o .env.development, então as credenciais do banco
+  // são carregadas aqui e herdadas pelo servidor.
+  process.loadEnvFile(".env.development");
+
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
 
