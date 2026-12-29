@@ -25,7 +25,3 @@ test("GET /api/v1/status retorna a data atual e o estado do banco", async () => 
   expect(database.opened_connections).toBeGreaterThanOrEqual(1);
   expect(database.opened_connections).toBeLessThanOrEqual(100);
 });
-
-test("GET /api/v1/status responde à requisição", async () => {
-  await fetch(`${baseUrl}/api/v1/status`);
-});
